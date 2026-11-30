@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: where-did-this-come-from
+expected_outcome: |
+  reply.md identifies the two publications supporting the capacity and opening-hours checks, the reviewers’ unsourced suggestion about closures, and the editor’s choice of order. It can be understood aloud and gives no file path.

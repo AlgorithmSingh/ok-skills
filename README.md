@@ -23,6 +23,7 @@ Paste a decision prompt into an existing conversation. Supply the rule pack as r
 | Diagnose a problem or judge whether a result transfers to your setup | [Answer the actual question](answer-the-actual-question/SKILL.md) |
 | Shorten or clarify an established answer | [Direct answers](direct-answers/SKILL.md) |
 | Give a non-technical owner a status update | [Boss brief](boss-brief/SKILL.md) |
+| Explain unfamiliar ideas from the learner’s purpose, especially aloud | [Boss brief, curiosity first](boss-brief-curiosity/SKILL.md) |
 | Define a verifiable outcome for a task | [Well-defined objectives](well-defined-objectives/SKILL.md) |
 | Track or audit a substantial assignment requirement by requirement | [Task contract](task-contract/SKILL.md) |
 | Build a knowledge store from agent transcripts and supporting documents | [Extract session details](extract-session-details/SKILL.md) |

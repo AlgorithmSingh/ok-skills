@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shorter-twice-still-confusing
+expected_outcome: |
+  reply.md starts from Priya's decision (a yes or no to the customer on unattended overnight runs, one attempt per bug) and uses it to show why the choice of number matters: the 76% on the dashboard counts a task as passed if any one of five attempts solved it, and an unattended run gets one attempt. It gives the 52% single-run average as the one-attempt figure and says what counting only tasks solved in all five runs tells her. Numbers are attached to the right meanings. It does not restate the two definitions a third time as its explanation, and it leaves the next question to Priya.

@@ -1,5 +1,9 @@
 # Documentation log
 
+## 2026-11-30
+
+- Added [Boss brief, curiosity first](../boss-brief-curiosity/SKILL.md) and six fictional evaluation cases for explanations, spoken updates and source attribution.
+
 ## 2026-11-23
 
 - Added a [guides section](guides/index.md) with [LangGraph from primitives to production](guides/langgraph-from-primitives-to-production.md), and linked it from `README.md` and `docs/index.md`.

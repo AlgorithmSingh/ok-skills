@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: status-told-to-a-listener
+expected_outcome: |
+  reply.md goes through the four things Priya asked for, in the order she asked. For each it first says what she asked for or wanted, then what came of it, in plain spoken sentences. The room count is given as sizes in words and not as a row of counts. It uses the names she knows and none of the invented labels, has no table, bullets or diagram, and ends on the job that is still underway and has printed nothing yet.
