@@ -1,5 +1,9 @@
 # Documentation log
 
+## 2026-12-14
+
+- Added [Present my work](../present-my-work/SKILL.md) for designing, editing, and rehearsing Google Slides presentations, with [eight fictional evaluation cases](../present-my-work/evals/evals.json).
+
 ## 2026-11-30
 
 - Added [Boss brief, curiosity first](../boss-brief-curiosity/SKILL.md) and six fictional evaluation cases for explanations, spoken updates and source attribution.

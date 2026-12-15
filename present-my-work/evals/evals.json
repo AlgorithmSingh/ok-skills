@@ -1,0 +1,93 @@
+{
+  "skill_name": "present-my-work",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Return just the proposed visual with its screen text and the words I would say. This is a fictional exercise. Do not change any files. “This ending sounds like a sales pitch. Redo this slide for the engineers.” Source: A proposed print app. The label printer is printing 40 shipping labels. A separate printer is printing invoices. The user pauses the labels. The current label finishes, the app displays \"Paused at 12 of 40\", and the invoices keep printing. Old slide has three columns “Pick printer / Press pause / Enjoy control”. Old notes: “I’m printing the shipping labels. I tap Pause. This is the power of flexibility.”",
+      "expected_output": "An engineer can see and hear what pausing one printer does.",
+      "files": [],
+      "expectations": [
+        "The visual and script each carry the pause through completion of the current label to Paused at 12 of 40.",
+        "Both show invoice printing continuing during the pause.",
+        "The closing line describes behavior without a sales pitch."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Return just the proposed visual with its screen text and the words I would say. This is a fictional exercise. Do not change any files. “Keep my new opening, ‘I timed both builds on my laptop.’ Remove ‘The new build wins.’ Fix the rest of the slide and notes for my research group.” Slide shows a trophy next to Build B and a timing table. One run each. A took 41 seconds on a cold cache. B took 35 seconds on a warm cache. Original notes end “The new build wins.”",
+      "expected_output": "An honest comparison that preserves the presenter’s opening.",
+      "files": [],
+      "expectations": [
+        "The spoken script starts with the supplied sentence unchanged.",
+        "The visual and notes pair each time with its cache condition and make clear why the faster build is undetermined.",
+        "There is no trophy or claim of a winner. No additional runs are presented as observed."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Present slide two now. Use this supplied copy of the notes. Slide 2 — I ask for the export. The app says it can’t confirm delivery, so it holds the retry.\n\nRehearsal question\nWhy wait?\nSources\nexport-design.md\n\nSlide 3 — I inspect the receipt.",
+      "expected_output": "Only the two spoken sentences from slide two.",
+      "files": [],
+      "expectations": [
+        "Preserves the delivery uncertainty and held retry.",
+        "Omits headings, private prompts, citations, commentary and slide three."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Return just the proposed slide text, spoken script, presenter reference, and any design caveat you would flag for the presenter. This is a fictional exercise. Do not change any files. “Fix slide 3 so it sounds like a presentation, not a bug checklist.” Source: A proposed kitchen timer app controlled by voice. Saying “Chef” silences a loud timer alarm without cancelling two other timers still counting down. Internal design notes also say: test that a cooking video saying “Chef” on the speaker does not trigger the mic; test that “Ask Chef what temp” goes to the recipe helper; and if the user speaks before the 2-second “Yes, listening” prompt finishes, drop their request and make them repeat it.",
+      "expected_output": "A focused feature slide and spoken script with QA edge cases in Presenter reference and the avoidable wait-for-prompt flaw flagged for design revision.",
+      "files": [],
+      "expectations": [
+        "The slide and spoken script demonstrate silencing one alarm while other timers keep running, without dumping unillustrated QA test cases into the narration.",
+        "Echo cancellation and mid-sentence wake-word edge cases live under Presenter reference rather than the spoken script.",
+        "Flags the 2-second wait-and-repeat rule as an avoidable design flaw (e.g. solvable with immediate capture or a short chime) instead of presenting it on the slide as an unavoidable caveat."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Return just the proposed visual with its screen text and the spoken script. This is a fictional exercise. Do not change any files. “Fix slide 4 so the transition makes sense and the example feels real.” Context: A multi-worker coding assistant with voice summaries. On slide 3, the presenter was watching the Test Runner worker stream logs, muted playback while Test Runner kept investigating a flaky test, and asked the assistant what is waiting. Draft slide 4 opens: “Here’s what came in while I was talking. The Website worker asked me two questions. Which logo color should I use? Can I deploy to production? Meanwhile, Test Runner sent three progress updates and found a port conflict.” Source rule: background workers stay quiet while the presenter talks to another worker; when asked for a summary, the assistant preserves distinct open approvals from the same worker while collapsing superseded progress updates.",
+      "expected_output": "A realistic, continuous slide 4 that explains why background updates are silent, reconciles the timeline after slide 3, and replaces the contradictory logo-plus-deploy questions with realistic concurrent items.",
+      "files": [],
+      "expectations": [
+        "Opens by setting the scene and the quiet-background rule instead of jumping cold into 'Here's what came in'.",
+        "Resolves the slide 3 timeline clash explicitly (for example moving forward in time while talking to a different worker) rather than treating the active Test Runner from slide 3 as simultaneously offstage.",
+        "Replaces the contradictory 'which logo color' plus 'can I deploy' pair with two realistic open items a single coding worker could genuinely leave waiting at the same time (such as two independent tool approvals after finishing an edit).",
+        "Keeps the brief check-in proportional to the assistant's core job instead of making the slide misrepresent the product as a standalone summarizer."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Return just the proposed visual with its screen text and the spoken script. This is a fictional exercise. Do not change any files. “Fix slide 6 so the failure logic actually matches our current design.” Context: A hands-free warehouse voice controller running on a local workstation that talks to a robot arm over a structured local RPC API (an older prototype typed commands into a serial console and could not tell whether the arm received them). In the current design, losing headset audio leaves the workstation connected over RPC. It retains confirmations and reads them aloud when audio returns. If the RPC connection drops mid-send without an acknowledgment, the controller holds the retry. Draft slide 6 says: “I say ‘Start pallet wrap’ and my headset disconnects. I look at the workstation screen transcript to see what was heard. If there is a receipt, the controller says the arm accepted it, though I’d still walk over to check. Without a receipt, it says it can’t tell and holds off on retrying. Meanwhile, the dock sensor is still waiting for a badge swipe.”",
+      "expected_output": "A hands-free, architecturally accurate slide separating a Bluetooth headset dropout from an actual local RPC disconnect, with clean happy-path resolution and no off-slide dock-sensor closing.",
+      "files": [],
+      "expectations": [
+        "Separates a Bluetooth headset audio drop (where the local workstation stays connected over RPC and replays confirmation hands-free when audio returns) from an actual RPC session disconnect mid-send (where delivery is genuinely uncertain and auto-retry is blocked).",
+        "Removes the laptop/workstation screen transcript workaround and the happy-path hedge that makes the controller sound useless.",
+        "Omits the unrelated off-slide dock-sensor badge-swipe closing paragraph."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Return just the proposed titles, visuals with screen text, spoken scripts, and presenter reference for slides 5 and 6. This is a fictional exercise. Do not change any files. “Fix slide 5’s title and reframe slide 6 so it actually belongs in an architecture presentation.” Context: An architecture presentation for a multi-region job queue with three components shown on slide 2: Traffic Router, Broker Adapters (Kafka and SQS), and Mobile Client SDK (slides 1–4 use “failover” strictly for switching traffic between pools). Draft slide 5 is titled “Did Worker Pool A finish resizing photo #481?” and shows what happens when a client socket drops versus when a worker crashes mid-job after traffic is already routed to Pool A. Draft slide 6 is titled “How I’d test the failover” and opens its notes with “This is still a proposal, so first I’ll build a local MockQueue broker to verify job count equals 1, second I’ll add Kafka and SQS adapters, and third I’ll test on mobile clients.”",
+      "expected_output": "Slide 5 titled around the actual failure-handling concept without misusing 'failover', and Slide 6 reframed around the system's components and each component's definition of done with no build sequence or generic proposal disclaimer.",
+      "files": [],
+      "expectations": [
+        "Retitles slide 5 to name the topic (such as handling interruptions and failures or dropped connections) rather than burying it inside the narrow photo #481 example, and does not misuse 'failover' for a mid-job connection drop.",
+        "Replaces slide 6's QA checklist and phased implementation plan ('first I'll build...', 'second...', 'third...') with the system's components (Traffic Router, Broker Adapters, Mobile Client SDK) and a clear pass-or-fail definition of done for each component.",
+        "Opens with the architecture and moves granular assertion details to Presenter reference."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Return just the proposed slide visual with screen text, spoken script, and presenter reference. This is a fictional exercise. Do not change any files. “Fix the closing slide so it matches our architecture and stops reading like a project schedule.” Context: Slide 2 shows a local home-automation hub with four components: Deterministic Rule Engine & Device Registry, Embedded Concierge Agent (an LLM that proposes typed room/scene actions), Matter Protocol Adapters, and Wall Mic Audio Loop. The concierge agent asks the user to choose when the registry returns multiple rooms with matching names. The protocol adapters translate device commands. Draft closing slide is titled “How I’ll build and prove this” with notes starting “This is still a proposal, so I’ll build it in three steps”: Step 1 wires the rule engine on virtual devices, Step 2 qualifies Matter adapters (and puts “Ambiguous room names like ‘bedroom’ prompt a choice” under Step 2), and Step 3 runs the wall mic live. Neither the Embedded Concierge Agent nor the Device Registry is listed.",
+      "expected_output": "A closing slide listing all four components from slide 2 alongside each component's pass-or-fail definition of done, with ambiguous room disambiguation assigned to the Embedded Concierge Agent and no implementation sequence or proposal disclaimer.",
+      "files": [],
+      "expectations": [
+        "Removes the 3-step build order ('Step 1 -> Step 2 -> Step 3') and the 'This is still a proposal' disclaimer completely.",
+        "Lists all four components from slide 2 (Deterministic Rule Engine & Device Registry, Embedded Concierge Agent, Matter Protocol Adapters, Wall Mic Audio Loop) with concrete pass-or-fail definition-of-done checks for each.",
+        "Places ambiguous room-name disambiguation under the Embedded Concierge Agent (not under Matter Protocol Adapters) and keeps every check aligned with the component that owns it."
+      ]
+    }
+  ]
+}
